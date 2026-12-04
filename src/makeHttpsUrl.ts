@@ -1,7 +1,7 @@
 export const makeHttpsUrl = (inputUrl: string) => {
   const result = inputUrl.match(
     //   scheme         username          password    hostname   port                path       suffix
-    /^(?:[^:]+:\/\/)?(?:[a-zA-Z0-9_\-]+(?::[^@]+)?@)?([^:/]+)?(?::(?:[0-9]+)?\/?|\/)([^/].*?)(?:\.git)?$/
+    /^(?:[^:]+:\/\/)?(?:[a-zA-Z0-9_\-]+(?::[^@]+)?@)?([^:/]+)?(?::(?:[0-9]+)?\/?|\/)([^/].*?)(?:\.git)?\/*$/
   );
   if (result === null) {
     return inputUrl;
