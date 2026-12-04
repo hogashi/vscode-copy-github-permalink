@@ -29,6 +29,7 @@ const testcases = [
       'user@hostname.test:org/repo/',
       'user@hostname.test:org/repo.git',
       'user@hostname.test:org/repo.git/',
+      'user@hostname.test:org/repo.git///',
     ],
     expected: 'https://hostname.test/org/repo',
   },
