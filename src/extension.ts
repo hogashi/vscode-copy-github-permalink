@@ -76,12 +76,15 @@ export function activate(context: vscode.ExtensionContext) {
 
       const selection = activeTextEditor.selection;
       if (selection) {
-        const start = selection.start.line + 1;
-        const end = selection.end.line + 1;
-        filePath += `#L${start}`;
+        const { start, end } = selection;
+        // VS Code's end position is exclusive, but GitHub's last line is inclusive.
+        const lastLine = end.line > start.line && end.character === 0
+          ? end.line - 1
+          : end.line;
+        filePath += `#L${start.line + 1}`;
 
-        if (start !== end) {
-          filePath += `-L${end}`;
+        if (lastLine > start.line) {
+          filePath += `-L${lastLine + 1}`;
         }
       }
 
