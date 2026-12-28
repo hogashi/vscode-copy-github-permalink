@@ -106,31 +106,24 @@ describe('extension activate function', () => {
       );
     });
 
-    it('should handle single line selection correctly', async () => {
+    it.each([
+      { line: 5, character: 0, anchor: '#L6', description: 'is empty' },
+      { line: 5, character: 3, anchor: '#L6', description: 'stays within one line' },
+      { line: 6, character: 0, anchor: '#L6', description: 'ends at the start of the next line' },
+      { line: 6, character: 1, anchor: '#L6-L7', description: 'ends in the middle of the next line' },
+      { line: 10, character: 0, anchor: '#L6-L10', description: 'ends at the start of a later line' },
+      { line: 10, character: 1, anchor: '#L6-L11', description: 'ends in the middle of a later line' }
+    ])('should link to $anchor when the selection $description', async ({ line, character, anchor }) => {
       mockWindow.activeTextEditor = {
         document: { fileName: '/test/repo/test.js' },
-        selection: { start: { line: 5 }, end: { line: 5 } }
+        selection: { start: { line: 5, character: 0 }, end: { line, character } }
       };
 
       await commandCallback();
       await new Promise(resolve => setImmediate(resolve));
 
       expect(mockEnv.clipboard.writeText).toHaveBeenCalledWith(
-        expect.stringMatching(/#L6$/)
-      );
-    });
-
-    it('should handle multi-line selection correctly', async () => {
-      mockWindow.activeTextEditor = {
-        document: { fileName: '/test/repo/test.js' },
-        selection: { start: { line: 5 }, end: { line: 10 } }
-      };
-
-      await commandCallback();
-      await new Promise(resolve => setImmediate(resolve));
-
-      expect(mockEnv.clipboard.writeText).toHaveBeenCalledWith(
-        expect.stringContaining('#L6-L11')
+        `https://github.com/test/repo/blob/abc123/test.js${anchor}`
       );
     });
   });
