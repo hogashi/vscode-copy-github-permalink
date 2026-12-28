@@ -77,7 +77,7 @@ export function activate(context: vscode.ExtensionContext) {
       const selection = activeTextEditor.selection;
       if (selection) {
         const { start, end } = selection;
-        // VS Code's end position is exclusive, but GitHub's last line is inclusive.
+        // Exclude the last line if none of it is selected.
         const lastLine = end.line > start.line && end.character === 0
           ? end.line - 1
           : end.line;
