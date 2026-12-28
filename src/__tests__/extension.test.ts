@@ -107,12 +107,13 @@ describe('extension activate function', () => {
     });
 
     it.each([
-      { line: 5, character: 0, anchor: '#L6' },
-      { line: 5, character: 3, anchor: '#L6' },
-      { line: 6, character: 0, anchor: '#L6' },
-      { line: 10, character: 0, anchor: '#L6-L10' },
-      { line: 10, character: 1, anchor: '#L6-L11' }
-    ])('should link to $anchor when the selection ends at ($line, $character)', async ({ line, character, anchor }) => {
+      { line: 5, character: 0, anchor: '#L6', description: 'is empty' },
+      { line: 5, character: 3, anchor: '#L6', description: 'stays within one line' },
+      { line: 6, character: 0, anchor: '#L6', description: 'ends at the start of the next line' },
+      { line: 6, character: 1, anchor: '#L6-L7', description: 'ends in the middle of the next line' },
+      { line: 10, character: 0, anchor: '#L6-L10', description: 'ends at the start of a later line' },
+      { line: 10, character: 1, anchor: '#L6-L11', description: 'ends in the middle of a later line' }
+    ])('should link to $anchor when the selection $description', async ({ line, character, anchor }) => {
       mockWindow.activeTextEditor = {
         document: { fileName: '/test/repo/test.js' },
         selection: { start: { line: 5, character: 0 }, end: { line, character } }
